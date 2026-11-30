@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Hassan Portfolio</title>
+<meta name="description" content="Ahmed Hassan, Performance Media Buyer for e-commerce and lead generation in Saudi Arabia and Egypt. Case studies, ad account results and creative work.">
+<meta name="theme-color" content="#191c52">
+<meta property="og:title" content="Ahmed Hassan | Performance Media Buyer">
+<meta property="og:description" content="E-commerce &amp; lead generation growth across Meta, TikTok, Snapchat and Google for brands in Saudi Arabia and Egypt.">
+<meta property="og:image" content="./p02_000.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,30 +36,52 @@ p{margin:0 0 12px}
 .head p{max-width:56ch;color:var(--soft);margin:0}
 .mark{display:inline-block;width:44px;height:6px;background:var(--red);margin-bottom:14px}
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding-inline:max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding-inline:max(5vw,16px);transition:box-shadow .25s}
+nav.scrolled{box-shadow:0 8px 28px #0000004d}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .brand{font-family:Anton,Impact,sans-serif;font-size:22px;text-decoration:none;white-space:nowrap}
 .brand b{color:var(--red);font-weight:400}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;opacity:.85}
-.links a:hover,.links a:focus-visible{opacity:1;background:#ffffff1a}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;opacity:.8;position:relative;transition:opacity .2s,background .2s}
+.links a:hover,.links a:focus-visible{opacity:1;background:#ffffff14}
+.links a.on{opacity:1}
+.links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--red)}
+.navcta{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:9px;transition:transform .2s,background .2s}
+.navcta:hover{background:#ff4a4a;transform:translateY(-1px)}
+.menu{display:none;flex:none;width:44px;height:44px;border:0;border-radius:10px;background:#ffffff14;cursor:pointer;place-items:center;align-content:center;padding:0}
+.menu span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;margin:2px auto;transition:transform .25s,opacity .25s}
+nav.open .menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+nav.open .menu span:nth-child(2){opacity:0}
+nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
 /* hero */
-.hero{background:var(--navy);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero{background:radial-gradient(ellipse 60% 70% at 88% 10%,#ff313129,transparent 60%),radial-gradient(ellipse 50% 60% at 0% 100%,#4a50c440,transparent 60%),var(--navy);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d4d6f3;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:99px;padding:7px 14px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #ff313140}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(60px,10vw,132px);line-height:.92;text-transform:uppercase}
 .hero h1 span{display:block;color:var(--red)}
 .role{font-weight:700;font-size:clamp(17px,1.6vw,20px);margin:22px 0 12px;max-width:34ch}
 .pitch{color:#d4d6f3;max-width:52ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 clamp(36px,5vw,72px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent}
-.btn.red{background:var(--red);color:#fff}
-.btn.ghost{border-color:#ffffff66;color:#fff}
-.btn:hover{transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 10px 28px #ff31314d}
+.btn.red:hover{box-shadow:0 14px 34px #ff313166}
+.btn.ghost{border-color:#ffffff4d;color:#fff}
+.btn.ghost:hover{background:#ffffff14;border-color:#ffffff80}
+.btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.links a:focus-visible,.chip:focus-visible,.shot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .portrait{position:relative;align-self:end}
-.frame{position:relative;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:3/4;max-height:600px;margin-left:auto;background:#0b0d2e}
+.portrait::before{content:"";position:absolute;top:-14px;right:-14px;width:46%;height:42%;border-top:6px solid var(--red);border-right:6px solid var(--red);border-radius:0 26px 0 0;pointer-events:none}
+.frame{position:relative;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:3/4;max-height:600px;margin-left:auto;background:#0b0d2e;box-shadow:0 0 0 1px #ffffff1f,0 30px 60px #00000059}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.pin{position:absolute;background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px #00000040;line-height:1.2}
+.frame::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#191c52b3)}
+.pin{position:absolute;z-index:1;background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px #00000047;line-height:1.2;border-left:4px solid var(--red);animation:float 6s ease-in-out infinite}
+.pin.b{animation-delay:-2s}.pin.c{animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-8px)}}
 .pin b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);white-space:nowrap}
 .pin small{font-size:13px;font-weight:600;color:#4a4d6b}
 .pin.a{left:-6%;top:14%}
@@ -62,17 +89,23 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 .pin.b b{color:var(--red)}
 .pin.c{left:-2%;bottom:9%}
 /* stats */
-.stats{background:var(--red);color:#fff;padding-block:26px;padding-inline:max(5vw,16px)}
+.stats{background:var(--red);color:#fff;padding-block:30px;padding-inline:max(5vw,16px)}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px 28px}
-.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1}
-.stat span{font-size:14px;font-weight:600}
+.stat{border-left:2px solid #ffffff59;padding-left:18px}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,4.4vw,54px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;font-weight:600;opacity:.92}
 /* about + services */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .about .lead{font-size:clamp(18px,1.7vw,21px);font-weight:500}
 .traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .traits span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.svc>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.svc>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.svc>div:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 16px 34px #191c521f}
+.svc>div:hover .ico{background:var(--red)}
+.ico{transition:background .25s}
+.tile{transition:transform .25s,box-shadow .25s}
+.plat .tile:hover,.logos .tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px #191c521f}
 .svc h3{font-family:Inter,sans-serif;font-weight:800;font-size:17px;margin-bottom:6px;text-wrap:balance}
 .svc p{font-size:15px;color:var(--soft);margin:0}
 .ico{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;margin-bottom:12px}
@@ -87,6 +120,19 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 /* case studies */
 .cases{background:var(--navy);color:#fff}
 .cases .head p{color:#c9cbee}
+.ctabs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px;padding:2px}
+.ctabs button{flex:1 0 auto;display:flex;align-items:center;gap:12px;background:#ffffff0d;border:2px solid #ffffff14;color:#fff;border-radius:16px;padding:10px 18px 10px 10px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.ctabs button:hover{background:#ffffff17}
+.ctabs button[aria-selected=true]{background:#ffffff1f;border-color:var(--red)}
+.ctabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ctabs img{width:46px;height:46px;flex:none;border-radius:10px;background:#fff;object-fit:contain;padding:5px}
+.ctabs small{display:block;color:var(--red);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:13px;letter-spacing:.08em}
+.swap{animation:fadeup .45s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
+.cnext{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff1a}
+.cnext button{background:transparent;border:2px solid #ffffff33;color:#fff;border-radius:10px;min-height:46px;padding:0 18px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.cnext button:hover{background:#ffffff14;border-color:#ffffff66}
+.cnext button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,3vw,44px);background:light-dark(#20245e,#141741);border-radius:22px;padding:clamp(20px,3vw,40px);margin-bottom:22px}
 .case .logo{background:#fff;border-radius:14px;height:130px;display:grid;place-items:center;padding:16px;margin-bottom:18px}
 .case .logo img{max-height:90px;max-width:80%;width:auto}
@@ -97,7 +143,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 .meta dt{color:#9da1d8;font-weight:600}
 .meta dd{margin:0;font-weight:600}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fig2{background:#ffffff12;border-radius:12px;padding:12px 14px}
+.fig2{background:#ffffff12;border:1px solid #ffffff12;border-radius:12px;padding:12px 14px}
+.fig2:first-child{grid-column:1/-1;background:var(--red);border-color:var(--red)}
+.fig2:first-child b{font-size:clamp(26px,3vw,36px)}
+.fig2:first-child span,.fig2:first-child i{color:#fff}
 .fig2 b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.1;white-space:nowrap}
 .fig2 i{font-style:normal;color:#7dffb0;font-weight:700;font-size:13px}
 .fig2 span{display:block;font-size:13px;color:#c9cbee;font-weight:600}
@@ -110,8 +159,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.shot{flex:none;width:min(560px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:zoom-in;text-align:left;color:var(--ink);font:inherit}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.shot{flex:none;width:min(560px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:zoom-in;text-align:left;color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.shot:hover{border-color:var(--red);box-shadow:0 12px 28px #191c521a}
+.reels img{transition:transform .35s}
+.reels button:hover img{transform:scale(1.05)}
+.railnav button{transition:background .2s,border-color .2s,color .2s}
+.railnav button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .shot img{border-radius:10px;width:100%;height:280px;object-fit:contain;background:#fff}
 .shot span{display:block;font-weight:700;font-size:14px;padding:10px 4px 2px}
 .railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
@@ -130,44 +184,76 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 .logos .tile{min-height:104px;padding:14px}
 .logos .tile img{max-height:58px}
 /* contact */
-.contact{background:var(--navy);color:#fff}
+.contact{background:radial-gradient(ellipse 50% 70% at 100% 0%,#ff313126,transparent 60%),var(--navy);color:#fff}
+.contact .kick{color:#c9cbee;font-size:clamp(17px,1.6vw,20px);max-width:40ch;margin:18px 0 0}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .contact h2{font-size:clamp(54px,8vw,110px);line-height:.92}
 .contact h2 span{color:var(--red)}
 .cards{display:grid;gap:12px}
-.cards a{display:flex;align-items:center;gap:16px;background:#ffffff12;border-radius:14px;padding:16px 18px;text-decoration:none;min-height:64px}
-.cards a:hover{background:#ffffff22}
+.cards a{display:flex;align-items:center;gap:16px;background:#ffffff12;border:1px solid #ffffff14;border-radius:14px;padding:16px 18px;text-decoration:none;min-height:72px;transition:background .2s,transform .2s,border-color .2s}
+.cards a:hover{background:#ffffff1f;border-color:var(--red);transform:translateX(4px)}
+.cards a>span{flex:1}
+.cards a::after{content:"→";font-size:20px;opacity:.5;transition:opacity .2s,transform .2s}
+.cards a:hover::after{opacity:1;transform:translateX(3px)}
+.cards .ci{width:46px;height:46px;flex:none;border-radius:12px;background:var(--red);display:grid;place-items:center}
+.cards .ci svg{width:22px;height:22px}
 .cards small{display:block;color:#b9bce0;font-size:13px;font-weight:600}
 .cards b{font-size:17px;overflow-wrap:anywhere}
 .cards svg{flex:none;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2}
 footer{background:#0b0d2e;color:#9da1d8;font-size:14px;padding:22px max(5vw,16px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+footer a:hover{color:var(--red)}
+/* floating WhatsApp (phones) */
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;border-radius:50%;background:#25d366;display:none;place-items:center;box-shadow:0 10px 26px #00000040;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+.fab svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+/* scroll reveal (added by script only) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
 /* lightbox */
-dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh}
-dialog::backdrop{background:#0b0d2ee6}
-dialog img{max-height:86vh;width:auto;border-radius:12px;margin:0 auto}
-dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;overflow:visible}
+dialog::backdrop{background:#0b0d2eeb;backdrop-filter:blur(4px)}
+dialog img{max-height:84vh;width:auto;border-radius:12px;margin:0 auto}
+.lbx,.lbn{position:fixed;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer;box-shadow:0 8px 24px #0000004d}
+.lbx{top:14px;right:14px}
+.lbn{top:50%;translate:0 -50%}
+#lbp{left:14px}#lbn{right:14px}
+.lbx:focus-visible,.lbn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#lbc{position:fixed;bottom:16px;left:50%;translate:-50% 0;color:#fff;font-weight:700;font-size:14px;margin:0;background:#ffffff1a;padding:6px 14px;border-radius:99px}
+@media(max-width:960px){
+  .menu{display:grid}
+  .navcta{margin-left:auto}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;margin:0;background:var(--navy);padding:8px max(5vw,16px) 18px;border-top:1px solid #ffffff1a;box-shadow:0 18px 30px #00000040}
+  nav.open .links{display:flex}
+  .links a{padding:14px 12px;font-size:16px}
+  .links a.on::after{left:0;right:auto;top:12px;bottom:12px;width:3px;height:auto}
+  .fab{display:grid}
+}
 @media(max-width:900px){.hero .wrap,.about,.case,.contact .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:440px;width:100%;margin:0 auto}.cta{margin-bottom:28px}.cgroup{grid-template-columns:minmax(0,1fr)}.cgroup .tile{min-height:90px;justify-self:start;width:200px}}
-@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.links{display:none}.pin{padding:9px 12px}.pin.a{left:2%}.pin.b{right:2%}.pin.c{left:4%}.shot img{height:200px}.fig2{padding:10px 12px}.fig2 b{font-size:18px;white-space:normal}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.cgroup .tile{width:160px;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(max-width:600px){.cards b{font-size:15px;overflow-wrap:normal;word-break:break-word}.cards a{gap:12px;padding:14px}.eyebrow{font-size:11px;letter-spacing:.05em;padding:6px 12px;gap:8px}.svc{grid-template-columns:minmax(0,1fr)}.navcta{padding:9px 12px;font-size:13px}.brand{font-size:20px}.pin{padding:9px 12px}.pin.a{left:2%}.pin.b{right:2%}.pin.c{left:4%}.portrait::before{top:-10px;right:-6px}.shot img{height:200px}.fig2{padding:10px 12px}.fig2 b{font-size:18px;white-space:normal}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.cgroup .tile{width:160px;min-height:80px}.ctabs button{flex:none;padding-right:14px}.lbn{top:auto;bottom:10px;translate:none}#lbc{bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.svc>div:hover,.tile:hover,.cards a:hover{transform:none}.pin,.swap{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a class="brand" href="#top">AHMED <b>HASSAN</b></a>
-  <div class="links">
+  <div class="links" id="links">
     <a href="#about">About</a><a href="#cases">Case studies</a><a href="#results">Results</a><a href="#creative">Creative</a><a href="#clients">Clients</a><a href="#contact">Contact</a>
   </div>
-</div></nav>
+  <a class="navcta" href="https://wa.me/201011721255">Let's talk</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+</div><i class="prog" id="prog"></i></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div>
+    <span class="eyebrow"><i></i>Performance media buyer · KSA &amp; Egypt</span>
     <h1>Ahmed <span>Hassan</span></h1>
     <p class="role">Performance Media Buyer specialized in E-Commerce &amp; Lead Generation</p>
     <p class="pitch">I turn ad spend into measurable, sustainable growth for brands in Saudi Arabia and Egypt, from accurate tracking and campaign structure to Arabic creative that speaks to local audiences.</p>
     <div class="cta">
-      <a class="btn red" href="https://wa.me/201011721255">Chat on WhatsApp</a>
-      <a class="btn ghost" href="#cases">See case studies</a>
+      <a class="btn red" href="https://wa.me/201011721255"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg>Chat on WhatsApp</a>
+      <a class="btn ghost" href="#cases">See case studies<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
   <div class="portrait">
@@ -214,7 +300,8 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 
 <section class="band cases" id="cases"><div class="wrap">
   <div class="head"><div><i class="mark"></i><h2>Case studies</h2></div><p>Four Saudi e-commerce accounts: two built from zero, one rescued from overspending, one launched against a Ramadan deadline.</p></div>
-  <div id="caselist"></div>
+  <div class="ctabs" id="ctabs" role="tablist" aria-label="Case studies"></div>
+  <div id="caselist" role="tabpanel"></div>
 </div></section>
 
 <section class="band" id="results"><div class="wrap">
@@ -236,17 +323,23 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
-  <h2>Let's <span>connect</span></h2>
+  <div>
+    <i class="mark"></i>
+    <h2>Let's <span>connect</span></h2>
+    <p class="kick">Have a store or service that needs more sales or better leads? Send a message and let's look at your numbers together.</p>
+  </div>
   <div class="cards">
-    <a href="https://wa.me/201011721255"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg><span><small>Phone / WhatsApp</small><b>+20 101 172 1255</b></span></a>
-    <a href="mailto:ahmeeddhassan1@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small><b>ahmeeddhassan1@gmail.com</b></span></a>
-    <a href="https://www.linkedin.com/in/ahmed-hassan-419208260"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span><small>LinkedIn</small><b>Ahmed Hassan</b></span></a>
+    <a href="https://wa.me/201011721255"><i class="ci"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></i><span><small>Phone / WhatsApp</small><b>+20 101 172 1255</b></span></a>
+    <a href="mailto:ahmeeddhassan1@gmail.com"><i class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><b>ahmeeddhassan1@gmail.com</b></span></a>
+    <a href="https://www.linkedin.com/in/ahmed-hassan-419208260"><i class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i><span><small>LinkedIn</small><b>Ahmed Hassan</b></span></a>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Ahmed Hassan. Performance Media Buyer.</span><span>Saudi Arabia · Egypt</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Ahmed Hassan. Performance Media Buyer · Saudi Arabia · Egypt</span><a href="#top">Back to top ↑</a></div></footer>
 
-<dialog id="lb"><button id="lbx" aria-label="Close">&#10005;</button><img id="lbimg" alt=""></dialog>
+<a class="fab" id="fab" href="https://wa.me/201011721255" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></a>
+
+<dialog id="lb"><button id="lbx" class="lbx" aria-label="Close">&#10005;</button><button class="lbn" id="lbp" aria-label="Previous image">&#8592;</button><img id="lbimg" alt=""><button class="lbn" id="lbn" aria-label="Next image">&#8594;</button><p id="lbc"></p></dialog>
 
 <script>
 {
@@ -276,7 +369,14 @@ figs:[['408','Orders',''],['147,452 SAR','Total sales',''],['140,678.5 SAR','Gro
 ch:'Tawad started as an abaya store. After selling through that stock, the brand pivoted entirely to Ramadan/Eid distributions with no ad accounts, no pixel and no social presence for the new direction, and a hard deadline: sell through the stock before Ramadan ended.',
 st:['Built everything from zero: ad accounts, pixel and social media presence for the new line','Made Meta the primary platform for the launch','Worked with a lean catalog of just 2 products: no room for broad testing','Moved fast to catch the Ramadan shopping window before it closed'],
 tk:'With only 2 products, a hard seasonal deadline and zero infrastructure, focusing on Meta and moving fast turned a pivot into a sold-out Ramadan launch.'}];
-$('#caselist').innerHTML=cases.map(c=>`<article class="case"><div><div class="logo"><img src="./${c.logo}.webp" alt="${c.t} logo"></div><div class="num">${c.n}</div><h3>${c.t}</h3><p class="sub">${c.s}</p><dl class="meta">${c.meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="figs">${c.figs.map(([v,l,d])=>`<div class="fig2"><b>${v}</b><span>${l}</span>${d?`<i>${d}</i>`:''}</div>`).join('')}</div></div><div class="body"><h4>The challenge</h4><p>${c.ch}</p><h4>The strategy</h4><ul>${c.st.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Key takeaway</h4><p class="take">${c.tk}</p></div></article>`).join('');
+const caseHTML=(c,i)=>`<article class="case swap"><div><div class="logo"><img src="./${c.logo}.webp" alt="${c.t} logo"></div><div class="num">${c.n}</div><h3>${c.t}</h3><p class="sub">${c.s}</p><dl class="meta">${c.meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="figs">${c.figs.map(([v,l,d])=>`<div class="fig2"><b>${v}</b><span>${l}</span>${d?`<i>${d}</i>`:''}</div>`).join('')}</div></div><div class="body"><h4>The challenge</h4><p>${c.ch}</p><h4>The strategy</h4><ul>${c.st.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Key takeaway</h4><p class="take">${c.tk}</p><div class="cnext">${i>0?`<button data-go="${i-1}">&#8592; Previous</button>`:''}<button data-go="${(i+1)%cases.length}">Next: ${cases[(i+1)%cases.length].t} &#8594;</button></div></div></article>`;
+const tabs=$('#ctabs'),clist=$('#caselist');
+tabs.innerHTML=cases.map((c,i)=>`<button role="tab" id="ct${i}" aria-controls="caselist"><img src="./${c.logo}.webp" alt=""><span><small>${String(i+1).padStart(2,'0')}</small>${c.t}</span></button>`).join('');
+const showCase=(i,focus)=>{[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});clist.setAttribute('aria-labelledby','ct'+i);clist.innerHTML=caseHTML(cases[i],i);const t=$('#ct'+i);tabs.scrollTo({left:t.offsetLeft-tabs.offsetLeft-16});if(focus)t.focus()};
+showCase(0);
+tabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showCase([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const i=[...tabs.children].findIndex(b=>b.tabIndex===0),n=cases.length;if(e.key==='ArrowRight'){e.preventDefault();showCase((i+1)%n,1)}if(e.key==='ArrowLeft'){e.preventDefault();showCase((i-1+n)%n,1)}});
+clist.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;showCase(+b.dataset.go);$('#cases').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
 const R=[];
 for(const [p,n] of [[14,93],[15,94],[16,95],[17,96],[18,97],[19,98],[20,99],[21,100],[22,101],[23,102],[24,103],[25,104]])R.push(['E-commerce',`p${p}_${String(n).padStart(3,'0')}`]);
@@ -285,8 +385,13 @@ for(const [p,n] of [[36,118],[36,119],[37,120],[37,121]])R.push(['Lead generatio
 const cats=['All','E-commerce','Marketing agency','Real estate'];
 let cur='All';
 const lb=$('#lb'),lbi=$('#lbimg');
-const open=src=>{lbi.src=src;try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+let gal=[],gi=0;
+const showImg=()=>{lbi.src=gal[gi];$('#lbc').textContent=`${gi+1} / ${gal.length}`;$('#lbp').hidden=$('#lbn').hidden=$('#lbc').hidden=gal.length<2};
+const open=b=>{const box=b.closest('.rail,.reels');gal=box?[...box.querySelectorAll('[data-src]')].map(x=>x.dataset.src):[b.dataset.src];gi=Math.max(0,gal.indexOf(b.dataset.src));showImg();try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+const move=d=>{gi=(gi+d+gal.length)%gal.length;showImg()};
 $('#lbx').onclick=()=>lb.close();
+$('#lbp').onclick=()=>move(-1);$('#lbn').onclick=()=>move(1);
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 const drawRail=()=>{
   $('#filters').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
@@ -295,7 +400,7 @@ const drawRail=()=>{
 };
 drawRail();
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;drawRail();$('#rail').scrollTo({left:0})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)open(b.dataset.src)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b&&!lb.contains(b))open(b)});
 const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.querySelector('.shot')?.offsetWidth+16||400),behavior:'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
@@ -306,7 +411,33 @@ $('#brands').innerHTML=B.map(([n,l,r])=>`<div class="cgroup"><div class="tile${[
 const W={clients:[['p08_039','Ruqi'],['p08_041','Serb'],['p08_051','Aryna'],['p08_045','Tawad'],['p08_049','NY Fashion Training Center'],['p08_053','Marshall',1],['p08_055','Rakaez Tuwaiq'],['p08_057','Zianah'],['p08_043','Surely Natural'],['p08_047','April Store'],['p08_059','Sakura'],['p08_061','Affluent'],['p08_063','Raho Bedding'],['p08_065','Alma Real Estate'],['p08_067','Client logo'],['p08_069','Azure Resort'],['p08_071','Moon Row'],['p08_073',"Marya's Uniform"],['p08_075','Al-Yusr'],['p08_077','Shaheqa'],['p08_079','Royal Black'],['p08_081','RIHT'],['p08_083','Almadas Alsharqi']],
 companies:[['p06_009','TAR Group'],['p06_013','Moharb Corporation'],['p06_007','Maani Agency'],['p06_011','Di'],['p06_017','Growth Fast'],['p06_019','The Chapter'],['p06_015','Lead the Effect',1]],
 projects:[['p07_029','Tamhed',1],['p07_027','VIA'],['p07_033','Hout'],['p07_037','Eye-Q'],['p07_021','Tasweqa'],['p07_023','Irtiqaa'],['p07_031','Aporinu'],['p07_035','Medulla'],['p07_025','Ylora',1]]};
-for(const k in W)$('#w-'+k).innerHTML=W[k].map(([f,n,d])=>`<div class="tile${d?' dk':''}"><img src="./${f}.webp" alt="${n}"></div>`).join('');
+for(const k in W)$('#w-'+k).innerHTML=W[k].map(([f,n,d])=>`<div class="tile${d?' dk':''}"><img src="./${f}.webp" alt="${n}" loading="lazy"></div>`).join('');
+
+/* nav: menu, scroll state, progress, active link, floating WhatsApp */
+const nav=$('#nav'),menu=$('#menu'),prog=$('#prog'),fab=$('#fab');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+$('#links').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('scrolled',y>8);prog.style.transform=`scaleX(${h>0?y/h:0})`;const heroEnd=$('#top').offsetHeight,cTop=$('#contact').offsetTop-innerHeight*.6;fab.classList.toggle('show',y>heroEnd&&y<cTop)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window){
+  const L=[...document.querySelectorAll('#links a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ['about','cases','results','creative','clients','contact'].forEach(id=>so.observe(document.getElementById(id)));
+  /* count-up on the stats strip */
+  const stats=[...document.querySelectorAll('.stat b')];
+  const count=el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2];let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  if(!RM){const co=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stats.forEach(count);co.disconnect()}});co.observe($('.stats'))}
+  /* gentle reveal as sections scroll in */
+  if(!RM){
+    const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.head,.about>div,.svc>div,.plat .tile,.adtags,.ctabs,.filters,.cgroup,.wall,.contact .wrap>div,.cards a').forEach(el=>{
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      el.classList.add('rv');el.style.transitionDelay=([...el.parentNode.children].indexOf(el)%6)*70+'ms';ro.observe(el)});
+  }
+}
 }
 </script>
 </body>
