@@ -464,11 +464,11 @@ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 const B=[['Hout','p39_125',['p39_122','p39_123','p39_124','p40_127','p40_128','p40_129','p40_130','p40_131']],['Montalq','p41_137',['p41_134','p41_135','p41_136']],['VIA','p42_142',['p42_139','p42_140','p42_141','p43_144','p43_145','p43_146']],['Tamhed','p44_152',['p44_149','p44_150','p44_151','p45_154','p45_155','p45_156']],['Eye-Q','p46_162',['p46_159','p46_160','p46_161','p47_166','p47_167','p47_168']]];
-const logoSrc=(f,lt)=>`./${f}${lt?'_lt.png':'.webp'}`;
+const logoSrc=(f,lt)=>f.includes('.')?`./${f}`:`./${f}${lt?'_lt.png':'.webp'}`;
 $('#brands').innerHTML=B.map(([n,l,r])=>`<div class="cgroup"><div class="tile"><img src="${logoSrc(l,['Montalq','Tamhed'].includes(n))}" alt="${n} logo"></div><div class="reels">${r.map(f=>`<button data-src="./${f}.webp" aria-label="${n} creative"><img src="./${f}.webp" alt="${n} ad creative" loading="lazy"></button>`).join('')}</div></div>`).join('');
 
 const W={clients:[['p08_039','Ruqi'],['p08_041','Serb'],['p08_051','Aryna'],['p08_045','Tawad'],['p08_049','NY Fashion Training Center'],['p08_053','Marshall',1],['p08_055','Rakaez Tuwaiq'],['p08_057','Zianah'],['p08_043','Surely Natural'],['p08_047','April Store'],['p08_059','Sakura'],['p08_061','Affluent'],['p08_063','Raho Bedding'],['p08_065','Alma Real Estate',1],['p08_067','Client logo'],['p08_069','Azure Resort'],['p08_071','Moon Row',1],['p08_073',"Marya's Uniform",1],['p08_075','Al-Yusr'],['p08_077','Shaheqa'],['p08_079','Royal Black'],['p08_081','RIHT'],['p08_083','Almadas Alsharqi']],
-companies:[['p06_009','TAR Group'],['p06_013','Moharb Corporation'],['p06_007','Maani Agency'],['p06_011','Di'],['p06_017','Growth Fast'],['p06_019','The Chapter'],['p06_015','Lead the Effect',1]],
+companies:[['p06_009','TAR Group'],['p06_013','Moharb Corporation'],['p06_007','Maani Agency'],['p06_011','Di'],['p06_017','Growth Fast'],['p06_019','The Chapter'],['p06_015','Lead the Effect',1],['hadaf.png','Hadaf Agency']],
 projects:[['p07_029','Tamhed',1],['p07_027','VIA'],['p07_033','Hout'],['p07_037','Eye-Q'],['p07_021','Tasweqa'],['p07_023','Irtiqaa'],['p07_031','Aporinu'],['p07_035','Medulla'],['p07_025','Ylora']]};
 for(const k in W)$('#w-'+k).innerHTML=W[k].map(([f,n,d])=>`<div class="tile"><img src="${logoSrc(f,d)}" alt="${n}" loading="lazy"></div>`).join('');
 
