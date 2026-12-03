@@ -146,7 +146,8 @@ nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
 .tile{background:#fff;border-radius:14px;display:grid;place-items:center;padding:18px;min-height:110px;border:1px solid var(--line)}
 .tile img{max-height:64px;max-width:88%;width:auto;object-fit:contain}
-.tile.dk{background:var(--navy)}
+/* light/white logos: keep the same white tile as every other logo and show them dark */
+.tile.dk img{filter:brightness(0)}
 .adtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .adtags span{background:var(--navy);color:#fff;border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px}
 /* case studies */
